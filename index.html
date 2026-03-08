@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CurrencyPro - Conversor de Moedas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header com saudação -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-coins"></i>
+                <h1>Currency<span>Pro</span></h1>
+            </div>
+            <div class="last-update" id="lastUpdate">
+                <i class="far fa-clock"></i>
+                <span>Atualizando...</span>
+            </div>
+        </header>
+
+        <!-- Cards de câmbio principais -->
+        <div class="exchange-rates" id="exchangeRates">
+            <div class="rate-card">
+                <span class="currency">USD/BRL</span>
+                <span class="value" id="usdbrl">---</span>
+            </div>
+            <div class="rate-card">
+                <span class="currency">EUR/BRL</span>
+                <span class="value" id="eurbrl">---</span>
+            </div>
+            <div class="rate-card">
+                <span class="currency">GBP/BRL</span>
+                <span class="value" id="gbpbrl">---</span>
+            </div>
+            <div class="rate-card">
+                <span class="currency">BTC/BRL</span>
+                <span class="value" id="btcbrl">---</span>
+            </div>
+        </div>
+
+        <!-- Conversor Principal -->
+        <div class="converter-card">
+            <h2><i class="fas fa-exchange-alt"></i> Conversor de Moedas</h2>
+            
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label>Valor</label>
+                    <input type="number" id="amount" value="1.00" min="0" step="0.01">
+                </div>
+
+                <div class="currency-selectors">
+                    <div class="select-group">
+                        <label>De</label>
+                        <select id="fromCurrency" class="currency-select"></select>
+                    </div>
+                    
+                    <button class="swap-btn" id="swapCurrencies">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+
+                    <div class="select-group">
+                        <label>Para</label>
+                        <select id="toCurrency" class="currency-select"></select>
+                    </div>
+                </div>
+
+                <button class="convert-btn" id="convertBtn">
+                    <i class="fas fa-calculator"></i> Converter
+                </button>
+
+                <div class="result-area" id="resultArea" style="display: none;">
+                    <div class="result-card">
+                        <span class="result-label">Resultado</span>
+                        <div class="result-value" id="resultValue">---</div>
+                        <div class="result-rate" id="resultRate">---</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gráfico Histórico -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3><i class="fas fa-chart-line"></i> Histórico de 30 dias</h3>
+                <select id="chartPeriod" class="chart-period">
+                    <option value="7">7 dias</option>
+                    <option value="30" selected>30 dias</option>
+                    <option value="90">90 dias</option>
+                </select>
+            </div>
+            <canvas id="currencyChart"></canvas>
+        </div>
+
+        <!-- Histórico de Conversões -->
+        <div class="history-card">
+            <div class="history-header">
+                <h3><i class="fas fa-history"></i> Histórico de Conversões</h3>
+                <button class="clear-history" id="clearHistory">
+                    <i class="fas fa-trash"></i> Limpar
+                </button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">Nenhuma conversão recente</div>
+            </div>
+        </div>
+
+        <!-- Conversões Rápidas -->
+        <div class="quick-conversions">
+            <h3><i class="fas fa-bolt"></i> Conversões Rápidas</h3>
+            <div class="quick-grid" id="quickConversions"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dados fornecidos por ExchangeRate-API</p>
+            <p>© 2026 CurrencyPro - Conversor de Moedas Profissional</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
